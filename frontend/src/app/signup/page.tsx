@@ -5,11 +5,13 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 
-export default function SignupPage({
+export default async function SignupPage({
   searchParams,
 }: {
-  searchParams: { message: string }
+  searchParams: Promise<{ message: string }>
 }) {
+  const params = await searchParams;
+
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center p-4">
       <Link href="/" className="flex items-center gap-2 mb-8 hover:opacity-80 transition-opacity">
@@ -49,10 +51,10 @@ export default function SignupPage({
                 className="bg-slate-950 border-slate-800 focus-visible:ring-emerald-500"
               />
             </div>
-            {searchParams?.message && (
-              <p className="text-sm text-red-400 text-center">{searchParams.message}</p>
+            {params?.message && (
+              <p className="text-sm text-red-400 text-center">{params.message}</p>
             )}
-            <Button formAction={signup} className="w-full bg-emerald-500 hover:bg-emerald-600 text-white">
+            <Button type="submit" formAction={signup} className="w-full bg-emerald-500 hover:bg-emerald-600 text-white">
               Sign Up
             </Button>
           </form>
