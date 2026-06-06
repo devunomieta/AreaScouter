@@ -1,0 +1,9 @@
+fastapi[standard]
+pydantic
+pydantic-settings
+supabase
+requests
+beautifulsoup4
+upstash-redis
+python-dotenv
+uvicorn
